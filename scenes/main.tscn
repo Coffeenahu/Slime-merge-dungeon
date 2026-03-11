@@ -110,6 +110,16 @@ offset_bottom = 572.0
 theme_override_font_sizes/font_size = 28
 text = "Continue"
 
+; ── ATTACK button (ends player turn, triggers monster counterattack) ──────
+[node name="AttackButton" type="Button" parent="UI"]
+offset_left   = 160.0
+offset_top    = 950.0
+offset_right  = 560.0
+offset_bottom = 1020.0
+theme_override_font_sizes/font_size = 36
+text = "⚔ ATTACK!"
+
 ; ── Signal connections ────────────────────────────────────────────────────
 [connection signal="pressed" from="UI/GameOverPanel/RestartButton" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="UI/UpgradePanel/ContinueButton" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="UI/AttackButton" to="." method="_on_attack_pressed"]

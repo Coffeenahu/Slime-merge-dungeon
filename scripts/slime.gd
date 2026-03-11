@@ -14,8 +14,11 @@ extends Node2D
 var level: int = 1
 
 ## The slime's current position on the grid (col, row).
-## Kept in sync by Board._sync_positions() after every move.
 var grid_position: Vector2i = Vector2i.ZERO
+
+## Visual state flags — only one should be true at a time.
+var is_dragging: bool   = false
+var is_highlighted: bool = false
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -40,27 +43,51 @@ func _ready() -> void:
 # ══════════════════════════════════════════════════════════════════════════════
 
 ## Sets the slime's level and refreshes its appearance.
-## Called by Board.spawn_slime() on creation and by _slide() on merge.
 func set_level(new_level: int) -> void:
 	level = new_level
 	update_visual()
 	_play_merge_animation()
 
 
+## Called when the player starts/stops dragging this slime.
+## While dragging: semi-transparent, slightly enlarged, rendered on top.
+func set_drag_state(dragging: bool) -> void:
+	is_dragging = dragging
+	if dragging:
+		modulate.a = 0.72
+		scale      = Vector2(1.12, 1.12)
+		z_index    = 10
+	else:
+		modulate.a = 1.0
+		scale      = Vector2(1.0, 1.0)
+		z_index    = 0
+		update_visual()
+
+
+## Highlights this slime as a valid merge target (same level as the dragged slime).
+## Dims it if it is not a valid target.
+func set_highlight(on: bool) -> void:
+	is_highlighted = on
+	if on:
+		modulate = _level_to_color(level).lightened(0.40)
+		modulate.a = 1.0
+	else:
+		update_visual()
+
+
 ## Updates the label text and tint color to reflect the current level.
 func update_visual() -> void:
 	if label == null:
 		return
-
 	label.text = str(level)
-	modulate = _level_to_color(level)
+	modulate   = _level_to_color(level)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
 # VISUALS
 # ══════════════════════════════════════════════════════════════════════════════
 
-## Maps a level to a distinct colour, following a 2048-style green-to-red ramp.
+## Maps a level to a distinct colour, following a green-to-red ramp.
 func _level_to_color(lv: int) -> Color:
 	match lv:
 		1: return Color(0.80, 0.97, 0.80)  ## Pale green

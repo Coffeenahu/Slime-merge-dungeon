@@ -12,6 +12,7 @@ extends Node
 @onready var player_hp_label: Label   = $UI/PlayerHPLabel
 @onready var game_over_panel          = $UI/GameOverPanel
 @onready var upgrade_panel            = $UI/UpgradePanel
+@onready var attack_button: Button    = $UI/AttackButton
 @onready var board: Node2D            = $Board
 
 
@@ -24,6 +25,7 @@ func _ready() -> void:
 	GameManager.game_over_triggered.connect(_on_game_over)
 	GameManager.monster_defeated.connect(_on_monster_defeated)
 	_refresh_ui()
+	_update_attack_button()
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -46,15 +48,30 @@ func _on_player_hp_changed(new_hp: int) -> void:
 
 func _on_game_over() -> void:
 	game_over_panel.visible = true
+	_update_attack_button()
 
 func _on_monster_defeated() -> void:
 	stage_label.text = "Stage %d" % GameManager.current_stage
 	upgrade_panel.visible = true
+	_update_attack_button()
 
 
 # ══════════════════════════════════════════════════════════════════════════════
 # BUTTON HANDLERS
 # ══════════════════════════════════════════════════════════════════════════════
+
+## Ends the player's free-action phase and triggers the monster's counterattack.
+func _on_attack_pressed() -> void:
+	if GameManager.current_state != GameManager.GameState.BATTLE:
+		return
+	board.end_player_turn()
+
+
+## Shows/hides and enables/disables the ATTACK button based on game state.
+func _update_attack_button() -> void:
+	attack_button.visible  = (GameManager.current_state == GameManager.GameState.BATTLE)
+	attack_button.disabled = board.is_animating
+
 
 ## Restarts the entire game from a clean state.
 func _on_restart_pressed() -> void:
@@ -69,6 +86,7 @@ func _on_continue_pressed() -> void:
 	upgrade_panel.visible = false
 	_spawn_next_monster()
 	GameManager.resume_battle()
+	_update_attack_button()
 
 
 # ══════════════════════════════════════════════════════════════════════════════

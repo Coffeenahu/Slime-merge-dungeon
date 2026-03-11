@@ -1,34 +1,35 @@
 72322a848ab928aa5c89f0cb78209805
-::res://::1773213681
-.pdca-status.json::JSON::-1::1773208812::0::1::::<><><>0<>0<><>::
-Godot 프로젝트 스타터 코드 생성 프롬프트.txt::TextFile::-1::1773208041::0::1::::<><><>0<>0<><>::
-Prompt setting.txt::TextFile::-1::1773208034::0::1::::<><><>0<>0<><>::
-Slime Merge Dungeon.md::TextFile::-1::1773207553::0::1::::<><><>0<>0<><>::
-Slime Merge Dungeon_GDD.md::TextFile::-1::1773207738::0::1::::<><><>0<>0<><>::
-Slime Merge Dungeon_TDD.md::TextFile::-1::1773207851::0::1::::<><><>0<>0<><>::
-::res://assets/::1773210831
-::res://assets/sounds/::1773210831
-::res://assets/sprites/::1773210831
-::res://data/::1773213476
-monsters.json::JSON::-1::1773213468::0::1::::<><><>0<>0<><>::
-upgrades.json::JSON::-1::1773213476::0::1::::<><><>0<>0<><>::
-::res://docs/::1773213245
-::res://docs/01-plan/::1773209218
-::res://docs/01-plan/features/::1773209218
-slime-merge-dungeon.md::TextFile::-1::1773209668::0::1::::<><><>0<>0<><>::
-::res://docs/02-design/::1773210429
-::res://docs/02-design/features/::1773213505
-slime-merge-dungeon.md::TextFile::-1::1773213505::0::1::::<><><>0<>0<><>::
-::res://docs/03-analysis/::1773213245
-slime-merge-dungeon.analysis.md::TextFile::-1::1773213245::0::1::::<><><>0<>0<><>::
-::res://scenes/::1773212349
-board.tscn::PackedScene::8834265130581453261::1773212327::0::1::::<><><>0<>0<><>::res://scripts/board.gd<>uid://bqhp7kv6cla5r::::res://scenes/slime.tscn
-main.tscn::PackedScene::1016882448696824218::1773212349::0::1::::<><><>0<>0<><>::res://scripts/main.gd<>uid://dx4nb5y7wq1s8::::res://scenes/board.tscn<>uid://cj3m8x2nlap4t::::res://scenes/monster.tscn
-monster.tscn::PackedScene::5463132322706377529::1773212321::0::1::::<><><>0<>0<><>::res://scripts/monster.gd
-slime.tscn::PackedScene::3524861285562489637::1773212312::0::1::::<><><>0<>0<><>::res://scripts/slime.gd
-::res://scripts/::1773213458
-board.gd::GDScript::1124259764982620073::1773213458::0::1::::<>Node2D<><>0<>0<><>::
-game_manager.gd::GDScript::2675815113223608058::1773211573::0::1::::<>Node<><>0<>0<><>::
-main.gd::GDScript::9128428284460249662::1773212280::0::1::::<>Node<><>0<>0<><>::
-monster.gd::GDScript::3520785778672437793::1773212302::0::1::::<>Node2D<><>0<>0<><>::
-slime.gd::GDScript::236357724876442714::1773211645::0::1::::Slime<>Node2D<><>0<>0<><>::
+::res://::1773240865
+.pdca-status.json::JSON::-1::1773234991::0::1::::<><><>0<>0<><>::
+Godot 프로젝트 스타터 코드 생성 프롬프트.txt::TextFile::-1::1773234991::0::1::::<><><>0<>0<><>::
+Prompt setting.txt::TextFile::-1::1773234992::0::1::::<><><>0<>0<><>::
+Slime Merge Dungeon.md::TextFile::-1::1773234992::0::1::::<><><>0<>0<><>::
+Slime Merge Dungeon_GDD.md::TextFile::-1::1773234992::0::1::::<><><>0<>0<><>::
+Slime Merge Dungeon_TDD.md::TextFile::-1::1773234992::0::1::::<><><>0<>0<><>::
+::res://data/::1773234992
+monsters.json::JSON::-1::1773234992::0::1::::<><><>0<>0<><>::
+upgrades.json::JSON::-1::1773234992::0::1::::<><><>0<>0<><>::
+::res://docs/::1773234992
+::res://docs/01-plan/::1773234992
+::res://docs/01-plan/features/::1773237622
+merge-beach-mechanics.plan.md::TextFile::-1::1773237622::0::1::::<><><>0<>0<><>::
+slime-merge-dungeon.md::TextFile::-1::1773234992::0::1::::<><><>0<>0<><>::
+::res://docs/02-design/::1773234992
+::res://docs/02-design/features/::1773237792
+merge-beach-mechanics.design.md::TextFile::-1::1773237792::0::1::::<><><>0<>0<><>::
+slime-merge-dungeon.md::TextFile::-1::1773234992::0::1::::<><><>0<>0<><>::
+::res://docs/03-analysis/::1773234992
+slime-merge-dungeon.analysis.md::TextFile::-1::1773234992::0::1::::<><><>0<>0<><>::
+::res://scenes/::1773238249
+board.tscn::PackedScene::8834265130581453261::1773238249::0::1::::<><><>0<>0<><>::res://scripts/board.gd<>uid://bqhp7kv6cla5r::::res://scenes/slime.tscn<>res://scenes/generator.tscn
+generator.tscn::PackedScene::-1::1773238122::0::1::::<><><>0<>0<><>::res://scripts/generator.gd
+main.tscn::PackedScene::1016882448696824218::1773238211::0::1::::<><><>0<>0<><>::res://scripts/main.gd<>uid://dx4nb5y7wq1s8::::res://scenes/board.tscn<>uid://cj3m8x2nlap4t::::res://scenes/monster.tscn
+monster.tscn::PackedScene::5463132322706377529::1773234992::0::1::::<><><>0<>0<><>::res://scripts/monster.gd
+slime.tscn::PackedScene::3524861285562489637::1773234992::0::1::::<><><>0<>0<><>::res://scripts/slime.gd
+::res://scripts/::1773238239
+board.gd::GDScript::1124259764982620073::1773238203::0::1::::<>Node2D<><>0<>0<><>::
+game_manager.gd::GDScript::2675815113223608058::1773234992::0::1::::<>Node<><>0<>0<><>::
+generator.gd::GDScript::6282892010482107235::1773238113::0::1::::Generator<>Node2D<><>0<>0<><>::
+main.gd::GDScript::9128428284460249662::1773238239::0::1::::<>Node<><>0<>0<><>::
+monster.gd::GDScript::3520785778672437793::1773234992::0::1::::<>Node2D<><>0<>0<><>::
+slime.gd::GDScript::236357724876442714::1773238145::0::1::::Slime<>Node2D<><>0<>0<><>::
