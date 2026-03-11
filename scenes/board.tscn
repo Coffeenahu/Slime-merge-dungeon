@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dx4nb5y7wq1s8"]
+
+[ext_resource type="Script" path="res://scripts/board.gd" id="1_board"]
+[ext_resource type="PackedScene" uid="uid://bqhp7kv6cla5r" path="res://scenes/slime.tscn" id="2_slime"]
+
+; Board: manages the 4x4 slime grid (480x480 px at CELL_SIZE=120).
+; Slimes are spawned dynamically at runtime — no child nodes needed here.
+; slime_scene export is pre-assigned below.
+
+[node name="Board" type="Node2D"]
+script = ExtResource("1_board")
+slime_scene = ExtResource("2_slime")

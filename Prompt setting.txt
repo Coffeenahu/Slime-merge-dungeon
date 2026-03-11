@@ -1,0 +1,252 @@
+Prompt 1 — 프로젝트 기본 세팅
+You are a Godot game development expert.
+
+Help me create the initial structure for a mobile 2D game called "Slime Merge Dungeon".
+
+Engine: Godot 4
+Language: GDScript
+Target platform: Mobile
+
+Game concept:
+- 4x4 grid board
+- Slimes with levels
+- Slimes merge like 2048
+- Merging deals damage to a monster
+
+Tasks:
+1. Explain how to create the Godot project.
+2. Create a recommended folder structure.
+3. Create the main scene structure.
+
+Expected scene tree:
+
+Main
+ ├ GameManager
+ ├ Board
+ ├ Monster
+ └ UI
+
+Write the GDScript skeletons for each component.
+Prompt 2 — Board 시스템 구현
+We are building a roguelike puzzle game in Godot.
+
+Implement a Board system.
+
+Requirements:
+
+Board size: 4x4 grid
+
+Data structure example:
+
+board = [
+[null,null,null,null],
+[null,null,null,null],
+[null,null,null,null],
+[null,null,null,null]
+]
+
+Tasks:
+
+1. Write a Board.gd script.
+2. Create functions:
+
+initialize_board()
+spawn_slime(level)
+get_empty_cells()
+
+3. Slime objects should store:
+
+level
+grid_position
+
+Write clean Godot 4 GDScript.
+Prompt 3 — Slime 시스템
+Create the Slime scene and script.
+
+Scene structure:
+
+Slime
+ ├ Sprite2D
+ └ Label
+
+Requirements:
+
+Each slime has:
+- level
+- grid_position
+
+Label should display the slime level.
+
+Create Slime.gd with:
+
+class_name Slime
+
+Variables:
+level
+grid_position
+
+Function:
+set_level(level)
+
+The sprite color should change depending on level.
+Prompt 4 — Swipe 이동 시스템
+Implement a swipe movement system for mobile.
+
+Requirements:
+
+Detect swipe direction:
+LEFT
+RIGHT
+UP
+DOWN
+
+Use:
+InputEventScreenDrag
+or touch input.
+
+Create a function:
+
+handle_swipe(direction)
+
+When swipe occurs:
+all slimes move in that direction.
+
+Write Godot 4 GDScript for Board.gd.
+Prompt 5 — Merge 알고리즘
+Implement a merge system similar to 2048.
+
+Rules:
+
+1 + 1 → 2
+2 + 2 → 3
+3 + 3 → 4
+
+Requirements:
+
+When two slimes of the same level collide:
+- remove both
+- create new slime with level+1
+
+Add function:
+
+merge_slimes()
+
+After merge:
+return the merged level to calculate damage.
+Prompt 6 — Monster 시스템
+Create the Monster system.
+
+Monster scene:
+
+Monster
+ ├ Sprite2D
+ └ ProgressBar (HP)
+
+Monster.gd variables:
+
+name
+hp
+attack
+
+Functions:
+
+take_damage(amount)
+attack_player()
+
+GameManager should receive damage events.
+Prompt 7 — 데미지 시스템
+Implement the combat interaction.
+
+When slime merges:
+
+damage = merged_level
+
+Send damage to Monster.
+
+Example flow:
+
+merge_slimes()
+→ return level
+→ GameManager.deal_damage(level)
+
+Write GameManager.gd code for:
+
+deal_damage()
+player_take_damage()
+Prompt 8 — 슬라임 스폰 시스템
+Add slime spawning after each turn.
+
+Rules:
+
+Spawn 1 slime after swipe.
+
+Spawn probability:
+
+90% level 1
+10% level 2
+
+Spawn position:
+
+Random empty tile.
+
+Add function:
+
+spawn_random_slime()
+Prompt 9 — 게임 오버 시스템
+Add Game Over logic.
+
+Player has HP.
+
+When monster attacks:
+
+player_hp -= monster.attack
+
+If player_hp <= 0:
+
+trigger_game_over()
+
+GameManager should change state to GAME_OVER.
+
+UI should display Game Over panel.
+Prompt 10 — 기본 UI
+Create a simple UI system.
+
+UI elements:
+
+Player HP bar
+Monster HP bar
+Game Over panel
+Restart button
+
+Create UIManager.gd with functions:
+
+update_player_hp()
+update_monster_hp()
+show_game_over()
+Prompt 11 — 디버그 기능
+Add debug tools for development.
+
+Keyboard shortcuts:
+
+Press M → spawn slime
+Press K → kill monster
+Press D → deal damage
+
+Write debug code in GameManager.
+Prompt 12 — 코드 정리
+Review the entire codebase.
+
+Tasks:
+
+1. Refactor code for clarity.
+2. Separate responsibilities:
+
+GameManager
+Board
+Slime
+Monster
+UIManager
+
+3. Suggest improvements.
+
+Make the code easier to expand later.

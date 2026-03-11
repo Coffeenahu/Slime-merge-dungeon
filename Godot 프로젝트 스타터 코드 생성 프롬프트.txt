@@ -1,0 +1,223 @@
+Godot 프로젝트 스타터 코드 생성 프롬프트
+You are an expert Godot 4 game developer.
+
+Generate a clean starter codebase for a mobile puzzle roguelike game called "Slime Merge Dungeon".
+
+Requirements:
+
+Engine: Godot 4
+Language: GDScript
+Game Type: 2D mobile game
+Board size: 4x4 grid
+
+Game concept:
+
+- Player swipes to move slimes
+- Slimes merge like 2048
+- Merge level = damage to monster
+- Monster attacks player each turn
+
+Create starter code for the following components.
+
+Files to generate:
+
+GameManager.gd
+Board.gd
+Slime.gd
+Monster.gd
+
+Use clean architecture and comments.
+
+--------------------------------------------------
+
+GameManager.gd
+
+Responsibilities:
+
+- Manage game state
+- Track player HP
+- Send damage to monster
+- Receive damage from monster
+- Trigger game over
+
+Variables:
+
+player_hp
+player_max_hp
+current_state
+
+Functions:
+
+deal_damage(amount)
+player_take_damage(amount)
+game_over()
+
+--------------------------------------------------
+
+Board.gd
+
+Responsibilities:
+
+- Manage 4x4 grid
+- Store slime objects
+- Spawn slimes
+- Handle swipe movement
+- Merge slimes
+
+Data structure:
+
+board = 4x4 array
+
+Functions:
+
+initialize_board()
+spawn_slime(level)
+spawn_random_slime()
+get_empty_cells()
+handle_swipe(direction)
+move_slimes(direction)
+merge_slimes()
+
+--------------------------------------------------
+
+Slime.gd
+
+class_name Slime
+
+Variables:
+
+level
+grid_position
+
+Functions:
+
+set_level(level)
+update_visual()
+
+Label should display slime level.
+
+--------------------------------------------------
+
+Monster.gd
+
+Variables:
+
+name
+hp
+attack
+
+Functions:
+
+take_damage(amount)
+attack_player()
+
+Monster should notify GameManager when it attacks.
+
+--------------------------------------------------
+
+Additional requirements:
+
+Write clear comments.
+Keep code modular.
+Avoid overly complex logic.
+Make the project easy to expand later.
+
+Generate complete GDScript files.
+생성될 코드 구조 (예상)
+
+AI가 생성하는 코드 규모 (추정)
+
+GameManager.gd   ~80 lines
+Board.gd        ~150 lines
+Slime.gd         ~60 lines
+Monster.gd       ~60 lines
+
+총 약
+
+350 lines
+
+정도의 실행 가능한 기본 구조 코드가 생성됩니다.
+
+이 스타터 코드로 가능한 것
+
+이 코드만 있으면 바로 구현 가능한 기능
+
+4x4 보드
+
+슬라임 스폰
+
+슬라임 merge
+
+몬스터 HP
+
+플레이어 HP
+
+기본 전투 루프
+
+즉 게임 플레이 뼈대가 이미 만들어진 상태가 됩니다.
+
+다음에 사용할 프롬프트 (추천)
+
+스타터 코드 생성 후 바로 이어서 쓰면 좋은 프롬프트입니다.
+
+Merge 시스템 개선
+Improve the merge_slimes() function in Board.gd.
+
+Requirements:
+
+- Follow 2048 merge rules
+- Prevent multiple merges in one move
+- Return merged levels for damage calculation
+모바일 스와이프 입력
+Implement mobile swipe detection in Godot 4.
+
+Detect directions:
+LEFT
+RIGHT
+UP
+DOWN
+
+Connect swipe input to Board.handle_swipe().
+기본 UI 생성
+Create a simple UI scene for the game.
+
+UI elements:
+
+Player HP bar
+Monster HP bar
+Game Over panel
+Restart button
+현실적으로 말하면
+
+지금까지 만든 것들:
+
+GDD v2
+
+TDD
+
+Vibe Prompt Set
+
+Starter Code Prompt
+
+이 정도면 인디게임 개발에서 "프리프로덕션 단계"는 거의 끝난 상태입니다.
+
+제가 하나만 더 제안하면
+
+지금 게임에서 재미를 결정하는 핵심 요소 하나가 아직 없습니다.
+
+바로
+
+업그레이드 시스템
+
+입니다.
+
+이걸 잘 만들면 게임이 Slay the Spire 수준의 로그라이크 구조가 됩니다.
+(구조적으로 비슷한 방식)
+
+→ Slay the Spire
+
+원하시면 제가 다음으로 아주 중요한 것 하나도 만들어 드리겠습니다.
+
+“Slime Merge Dungeon 업그레이드 시스템 설계 (로그라이크 핵심)”
+
+이거 설계 잘하면 게임 재미가 3배 올라갑니다. 🎮

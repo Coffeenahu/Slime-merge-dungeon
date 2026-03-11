@@ -1,0 +1,44 @@
+[
+  {
+    "id": "damage_up",
+    "name": "Power Surge",
+    "description": "Merge damage increased by 1 for the rest of the run.",
+    "effect": "damage_bonus",
+    "value": 1
+  },
+  {
+    "id": "heal",
+    "name": "Slime Balm",
+    "description": "Restore 5 HP immediately.",
+    "effect": "heal_flat",
+    "value": 5
+  },
+  {
+    "id": "spawn_bonus",
+    "name": "Lucky Spawn",
+    "description": "Lv.2 slime spawn chance increased from 10% to 25%.",
+    "effect": "spawn_lv2_chance",
+    "value": 0.25
+  },
+  {
+    "id": "shield",
+    "name": "Slime Armor",
+    "description": "Reduce all incoming monster damage by 1 for the rest of the run.",
+    "effect": "damage_reduction",
+    "value": 1
+  },
+  {
+    "id": "merge_chain",
+    "name": "Chain Reaction",
+    "description": "After a merge, 20% chance to trigger a free extra merge in the same direction.",
+    "effect": "chain_merge_chance",
+    "value": 0.20
+  },
+  {
+    "id": "max_hp_up",
+    "name": "Vital Ooze",
+    "description": "Maximum HP increased by 10.",
+    "effect": "max_hp_bonus",
+    "value": 10
+  }
+]

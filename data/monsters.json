@@ -1,0 +1,7 @@
+[
+  { "stage": 1, "name": "Slime King",        "hp": 30, "attack": 3 },
+  { "stage": 2, "name": "Blob Warlord",       "hp": 40, "attack": 4 },
+  { "stage": 3, "name": "Gelatinous Titan",   "hp": 50, "attack": 5 },
+  { "stage": 4, "name": "Ooze Overlord",      "hp": 60, "attack": 6 },
+  { "stage": 5, "name": "Primordial Slime",   "hp": 70, "attack": 7 }
+]

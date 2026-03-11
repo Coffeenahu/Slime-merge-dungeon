@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "lastUpdated": "2026-03-11T06:00:12.689Z",
+  "platform": "gemini",
+  "data": {
+    "session": {
+      "sessionCount": 4,
+      "lastSessionStarted": "2026-03-11T06:00:12.689Z",
+      "lastSessionEnded": null
+    },
+    "pdca": {
+      "lastFeature": null,
+      "preferredLevel": "Starter",
+      "outputStyle": null
+    },
+    "preferences": {
+      "language": "en"
+    },
+    "custom": {}
+  }
+}

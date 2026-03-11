@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqhp7kv6cla5r"]
+
+[ext_resource type="Script" path="res://scripts/slime.gd" id="1_slime"]
+
+; Slime tile: 120x120 px to match Board.CELL_SIZE
+; Children:
+;   Background — coloured square with a small margin
+;   Label       — centred level number (updated by slime.gd)
+
+[node name="Slime" type="Node2D"]
+script = ExtResource("1_slime")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 116.0
+offset_bottom = 116.0
+color = Color(0.314, 0.784, 0.314, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 120.0
+offset_bottom = 120.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 36
+text = "1"
